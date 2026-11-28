@@ -14,10 +14,10 @@ class RAGGenerator:
             self.config = yaml.safe_load(f)
 
     def format_product(self, rank, res):
-        
+        product = getattr(res, "doc", res)
         text = f"[{rank}] PID: {res.pid}\n"
         for field, label in self.config["fields"].items():
-            value = str(getattr(res, field, ""))[:self.config["max_field_chars"]]
+            value = str(getattr(product, field, ""))[:self.config["max_field_chars"]]
             text += f"{label}: {value}\n"
         return text
 
