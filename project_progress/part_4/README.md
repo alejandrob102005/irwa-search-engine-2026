@@ -11,12 +11,14 @@ python web_app.py
 
 Open [http://127.0.0.1:8088/](http://127.0.0.1:8088/) when `Running on http://127.0.0.1:8088` appears (the first start
 takes some seconds). Add your `GROQ_API_KEY` in `.env` to get the AI summary; without it the search still works.
+`GROQ_MODEL` in `.env` selects the Groq model used by both RAG versions. The model used in the report is
+`openai/gpt-oss-20b` (OpenAI's open-weight model served by Groq, it only needs the Groq API key).
 
 ## User Interface
 - `web_search.py`: search engine of the web app. `WebSearchEngine` builds the Part 3 index once at start-up, and
   `search()` receives the query and returns the ranked products (Custom, BM25 or TF-IDF).
 - `optimization_check.py`: checks that the faster Part 4 BM25 / custom ranking gives the same ranking as Part 3 and
-  compares their times. Run it with `python project_progress/part_4/optimization_check.py`.
+  compares their times. Also checks tf-idf run time. Run it with `python project_progress/part_4/optimization_check.py`.
 
 The template files `web_app.py`, `myapp/search/search_engine.py`, `templates/` and `static/styles/custom.css` were
 adapted to use this search engine. In the search page you can choose the **ranking method** and filter
